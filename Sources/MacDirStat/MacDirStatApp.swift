@@ -60,6 +60,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Needed when run as a bare SwiftPM executable (no .app bundle).
         NSApp.setActivationPolicy(.regular)
+        if let iconURL = Bundle.main.url(forResource: "MacDirStat", withExtension: "icns"),
+           let icon = NSImage(contentsOf: iconURL) {
+            NSApp.applicationIconImage = icon
+        }
         NSApp.activate(ignoringOtherApps: true)
     }
 

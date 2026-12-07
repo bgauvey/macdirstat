@@ -14,6 +14,9 @@ OPT=(-O)
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
+python3 scripts/create-icon.py
+iconutil -c icns build/MacDirStat.iconset -o "$APP/Contents/Resources/MacDirStat.icns"
+
 swiftc "${OPT[@]}" \
     -swift-version 5 \
     -target "$ARCH-apple-macos14.0" \
@@ -39,6 +42,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>CFBundleIconFile</key><string>MacDirStat.icns</string>
 </dict>
 </plist>
 PLIST
